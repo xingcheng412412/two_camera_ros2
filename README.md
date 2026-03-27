@@ -37,20 +37,31 @@ ZED 双目相机 (USB 3.0)
 ## 目录结构
 
 ```
-ladar3-main/
+two_camera_ros2/                          # 本仓库根目录
 ├── 5（复件）/
-│   ├── main5.cpp                  # 模式 A：独立检测程序
+│   ├── main5.cpp                         # 模式 A：独立检测程序
 │   ├── best_openvino_model/
-│   │   └── best.xml               # YOLOv8 OpenVINO 模型
-│   └── tupian/                    # 截图保存目录
-└── README.md
-
-dev_ws/src/
+│   │   └── best.xml                      # YOLOv8 OpenVINO 模型
+│   └── tupian/                           # 截图保存目录
 ├── car_detector/
-│   ├── src/car_detector_node.cpp  # 模式 C：ROS2 检测节点
+│   ├── src/car_detector_node.cpp         # 模式 C：ROS2 检测节点
 │   └── launch/car_detector.launch.py
-├── zed-ros2-wrapper/              # 模式 B：ZED 官方 ROS2 驱动
-└── zed-ros2-interfaces/
+├── zed-ros2-interfaces/                  # ZED 自定义 ROS2 消息/服务定义
+│   ├── msg/                              # 自定义消息类型（BoundingBox、Object 等）
+│   ├── srv/                              # 自定义服务（SetPose、StartSvoRec 等）
+│   ├── CMakeLists.txt
+│   └── package.xml
+├── zed-ros2-wrapper/                     # 模式 B：ZED 官方 ROS2 驱动
+│   ├── zed_components/                   # 相机核心组件（双目 & 单目）
+│   │   └── src/zed_camera/
+│   │       ├── zed_camera_component.cpp  # 双目相机节点实现
+│   │       └── zed_camera_one_component.cpp
+│   ├── zed_wrapper/                      # 启动入口
+│   │   ├── launch/zed_camera.launch.py
+│   │   └── config/                       # 各型号参数文件（zed2i、zedx 等）
+│   └── zed_ros2/                         # 元包
+├── system_arch.png
+└── README.md
 ```
 
 ---
